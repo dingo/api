@@ -25,10 +25,13 @@ This package provides tools for the following, and more:
 - Error and Exception Handling
 - Internal Requests
 - API Blueprint Documentation
+- Model Context Protocol (MCP) Transport Support
 
 ## Documentation
 
 Please refer to our extensive [Wiki documentation](https://github.com/dingo/api/wiki) for more information.
+
+For MCP (Model Context Protocol) transport usage, see the [MCP documentation](docs/MCP.md).
 
 ## API Boilerplate
 
