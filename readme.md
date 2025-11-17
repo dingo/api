@@ -25,10 +25,13 @@ This package provides tools for the following, and more:
 - Error and Exception Handling
 - Internal Requests
 - API Blueprint Documentation
+- **Git Operations** - Clone, fetch, pull, commit, and push repositories programmatically
 
 ## Documentation
 
 Please refer to our extensive [Wiki documentation](https://github.com/dingo/api/wiki) for more information.
+
+For git operations, see the [Git Commands Documentation](docs/GIT_COMMANDS.md).
 
 ## API Boilerplate
 
