@@ -33,6 +33,12 @@ class Factory
      * @var \Dingo\Api\Contract\Transformer\Adapter
      */
     protected $adapter;
+    /**
+     * Attribute-based transformer resolver.
+     *
+     * @var TransformerResolver
+     */
+    protected $resolver;
 
     /**
      * Create a new transformer factory instance.
@@ -46,6 +52,7 @@ class Factory
     {
         $this->container = $container;
         $this->adapter = $adapter;
+        $this->resolver = new TransformerResolver();
     }
 
     /**
@@ -118,11 +125,17 @@ class Factory
 
         $class = is_object($class) ? get_class($class) : $class;
 
-        if (! $this->hasBinding($class)) {
+    if (! isset($this->bindings[$class])) {
+        $transformer = $this->resolver->resolve($class);
+
+        if ($transformer !== null) {
+            $this->register($class, $transformer);
+        } else {
             throw new RuntimeException('Unable to find bound transformer for "'.$class.'" class.');
         }
+    }
 
-        return $this->bindings[$class];
+return $this->bindings[$class];
     }
 
     /**
@@ -166,7 +179,7 @@ class Factory
 
         $class = is_object($class) ? get_class($class) : $class;
 
-        return isset($this->bindings[$class]);
+        return isset($this->bindings[$class]) || $this->resolver->resolve($class) !== null;
     }
 
     /**
