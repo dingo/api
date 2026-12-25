@@ -6,12 +6,18 @@ use Dingo\Api\Tests\BaseTestCase;
 use Dingo\Api\Tests\Stubs\TransformerStub;
 use Dingo\Api\Tests\Stubs\UserStub;
 use Dingo\Api\Tests\Stubs\UserTransformerStub;
+use Dingo\Api\Transformer\TransformedBy;
 use Dingo\Api\Transformer\Factory;
+use Dingo\Api\Transformer\TransformerResolver;
 use Illuminate\Container\Container;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Mockery;
 
+#[TransformedBy(UserTransformerStub::class)]
+class AttributeUserStub extends UserStub
+{
+}
 class FactoryTest extends BaseTestCase
 {
     /**
@@ -108,4 +114,24 @@ class FactoryTest extends BaseTestCase
 
         $this->factory->transform(new UserStub('Jason'));
     }
+    public function testTransformingWithAttribute()
+    {
+        $this->factory->register(
+            UserStub::class,
+            new UserTransformerStub
+       );
+
+        $this->assertTrue(
+            $this->factory->transformableResponse(new UserStub('Jason'))
+        );
+    }
+    public function testTransformingWithAttribute()
+    {
+       $response = $this->factory->transform(
+            new AttributeUserStub('Jason')
+        );
+
+        $this->assertSame(['name' => 'Jason'], $response);
+    }
+}
 }
